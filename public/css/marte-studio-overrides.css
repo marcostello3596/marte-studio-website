@@ -290,3 +290,88 @@
     gap: 0.35rem;
   }
 }
+
+/* -------- 9. Mobile fixes: sección órbita -------- */
+
+/* Tablet (≤991px): Mars un poco más chico y description más arriba */
+@media screen and (max-width: 991px) {
+  .orbit-mars-wrapper {
+    width: 55vw;
+    margin-left: -5%;
+  }
+
+  .orbit-chapter-description-wrapper {
+    bottom: 40vh;
+    max-width: min(88vw, 32rem);
+    padding-right: var(--container--page-padding, 5vw);
+  }
+}
+
+/* Mobile landscape (≤767px) */
+@media screen and (max-width: 767px) {
+  /* Mars: reducir tamaño y suavizar el transform */
+  .orbit-mars-wrapper {
+    width: 65vw;
+    margin-left: -2%;
+  }
+
+  .mars-sticky {
+    transform: translate(6%, 9%) scale(1.1) !important;
+  }
+
+  /* Círculos: ajustar ancho y altura para no desbordar */
+  .orbit-circle-wrapper {
+    width: 90vw !important;
+    height: 65vh !important;
+    margin-top: 12vh !important;
+  }
+
+  /* Descripción del capítulo: subir para que no se corte en la parte inferior */
+  .orbit-chapter-description-wrapper {
+    bottom: 30vh !important;
+    max-width: min(90vw, 30rem);
+    padding-right: 5vw;
+  }
+
+  /* Ocultar piedras que tienen posiciones negativas extremas y generan overflow */
+  .orbit-stone.is-3,
+  .orbit-stone.is-6 {
+    display: none;
+  }
+}
+
+/* Mobile portrait (≤479px) */
+@media screen and (max-width: 479px) {
+  .orbit-mars-wrapper {
+    width: 78vw;
+    margin-left: 0;
+  }
+
+  .mars-sticky {
+    transform: translate(4%, 7%) scale(1.05) !important;
+  }
+
+  .orbit-circle-wrapper {
+    width: 100vw !important;
+    height: 70vh !important;
+    margin-top: 8vh !important;
+  }
+
+  .orbit-chapter-description-wrapper {
+    bottom: 22vh !important;
+    max-width: 85vw;
+    padding-right: 5vw;
+  }
+
+  /* En portrait muy pequeño también ocultar is-2 y is-5 que sobresalen */
+  .orbit-stone.is-2,
+  .orbit-stone.is-5 {
+    display: none;
+  }
+
+  /* Reducir la perspectiva para que los anillos no se estiren tanto */
+  .orbit-sticky {
+    perspective: 200px !important;
+    perspective-origin: 50% 60% !important;
+  }
+}
