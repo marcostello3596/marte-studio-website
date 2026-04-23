@@ -291,87 +291,111 @@
   }
 }
 
-/* -------- 9. Mobile fixes: sección órbita -------- */
+/* -------- 9. Mobile fixes: sección órbita (reescrito) -------- */
 
-/* Tablet (≤991px): Mars un poco más chico y description más arriba */
+/*
+ * DIAGNÓSTICO:
+ * 1. Mars overflows right: .mars-sticky usa translate(9%)scale(1.25) en mobile
+ *    (Webflow CSS). Hay que sobreescribir con valores menores.
+ * 2. Los anillos de la órbita sobresalen horizontalmente del viewport.
+ *    Hay que clipear el contenedor y reducir el ancho de .orbit-circle-wrapper.
+ * 3. .orbit-chapter-description-wrapper con bottom: 60vh puede quedar
+ *    fuera del área visible en pantallas pequeñas.
+ * 4. Las "stones" con positions negativas extremas generan overflow horizontal.
+ */
+
+/* ≤991px — Tablet */
 @media screen and (max-width: 991px) {
   .orbit-mars-wrapper {
-    width: 55vw;
-    margin-left: -5%;
+    width: 48vw !important;
+    margin-left: 0 !important;
   }
 
   .orbit-chapter-description-wrapper {
-    bottom: 40vh;
-    max-width: min(88vw, 32rem);
-    padding-right: var(--container--page-padding, 5vw);
+    bottom: 42vh !important;
+    max-width: min(85vw, 32rem) !important;
+    padding-right: var(--container--page-padding, 5vw) !important;
   }
 }
 
-/* Mobile landscape (≤767px) */
+/* ≤767px — Mobile landscape */
 @media screen and (max-width: 767px) {
-  /* Mars: reducir tamaño y suavizar el transform */
-  .orbit-mars-wrapper {
-    width: 65vw;
-    margin-left: -2%;
-  }
-
+  /* Mars: anular el scale grande de Webflow, quedarse con transform mínimo */
   .mars-sticky {
-    transform: translate(6%, 9%) scale(1.1) !important;
+    transform: translate(4%, 6%) scale(1.0) !important;
+    max-width: 100% !important;
   }
 
-  /* Círculos: ajustar ancho y altura para no desbordar */
+  .orbit-mars-wrapper {
+    width: 44vw !important;
+    margin-left: 0 !important;
+  }
+
+  /* Clipear los anillos para que no generen scroll horizontal */
+  .orbit-sticky {
+    overflow: clip !important;
+    perspective: 220px !important;
+    perspective-origin: 50% 50% !important;
+  }
+
   .orbit-circle-wrapper {
-    width: 90vw !important;
+    width: 78vw !important;
+    height: 70vh !important;
+    margin-top: 15vh !important;
+  }
+
+  /* Descripción: subirla para que quede visible antes de que se vaya de pantalla */
+  .orbit-chapter-description-wrapper {
+    bottom: 28vh !important;
+    max-width: min(88vw, 28rem) !important;
+    padding-right: 5vw !important;
+  }
+
+  /* Ocultar piedras con posiciones negativas extremas (generan overflow) */
+  .orbit-stone.is-3,
+  .orbit-stone.is-5,
+  .orbit-stone.is-6 {
+    display: none !important;
+  }
+}
+
+/* ≤479px — Mobile portrait (iPhone SE, iPhone 14, etc.) */
+@media screen and (max-width: 479px) {
+  /* Mars: mínimo transform posible, tamaño contenido */
+  .mars-sticky {
+    transform: translate(2%, 4%) scale(1.0) !important;
+  }
+
+  .orbit-mars-wrapper {
+    width: 40vw !important;
+    margin-left: 0 !important;
+  }
+
+  /* Anillos más chicos para caber en portrait */
+  .orbit-sticky {
+    overflow: clip !important;
+    perspective: 250px !important;
+    perspective-origin: 50% 40% !important;
+  }
+
+  .orbit-circle-wrapper {
+    width: 72vw !important;
     height: 65vh !important;
     margin-top: 12vh !important;
   }
 
-  /* Descripción del capítulo: subir para que no se corte en la parte inferior */
+  /* Descripción más arriba para que sea legible antes del fade-out */
   .orbit-chapter-description-wrapper {
-    bottom: 30vh !important;
-    max-width: min(90vw, 30rem);
-    padding-right: 5vw;
+    bottom: 20vh !important;
+    max-width: 82vw !important;
+    padding-right: 5vw !important;
   }
 
-  /* Ocultar piedras que tienen posiciones negativas extremas y generan overflow */
-  .orbit-stone.is-3,
-  .orbit-stone.is-6 {
-    display: none;
-  }
-}
-
-/* Mobile portrait (≤479px) */
-@media screen and (max-width: 479px) {
-  .orbit-mars-wrapper {
-    width: 78vw;
-    margin-left: 0;
-  }
-
-  .mars-sticky {
-    transform: translate(4%, 7%) scale(1.05) !important;
-  }
-
-  .orbit-circle-wrapper {
-    width: 100vw !important;
-    height: 70vh !important;
-    margin-top: 8vh !important;
-  }
-
-  .orbit-chapter-description-wrapper {
-    bottom: 22vh !important;
-    max-width: 85vw;
-    padding-right: 5vw;
-  }
-
-  /* En portrait muy pequeño también ocultar is-2 y is-5 que sobresalen */
+  /* Ocultar todas las piedras excepto is-1 (la principal) */
   .orbit-stone.is-2,
-  .orbit-stone.is-5 {
-    display: none;
-  }
-
-  /* Reducir la perspectiva para que los anillos no se estiren tanto */
-  .orbit-sticky {
-    perspective: 200px !important;
-    perspective-origin: 50% 60% !important;
+  .orbit-stone.is-3,
+  .orbit-stone.is-5,
+  .orbit-stone.is-6 {
+    display: none !important;
   }
 }
